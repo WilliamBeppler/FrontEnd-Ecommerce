@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nossa Historia</title>
+    <title>Nossa História - Pedacinho do Céu Produtos Coloniais</title>
     <link rel="stylesheet" href="../styles/historia.css">
 </head>
 <body>
     <header class="container_header">
         <div class="container_logo">
-            <img src="../imgs/img_logo.png">
+            <a href="../index.html" class="logo-link" aria-label="Página inicial"><img src="../imgs/img_logo.png" alt="Pedacinho do Céu Produtos Coloniais"></a>
         </div>
 
         <div class="menu-hamburguer">
@@ -23,12 +23,12 @@
                 <li><a href="../index.html">Início</a></li>
                 <li><a href="loja.html">Produtos</a></li>
                 <li><a href="historia.html">Nossa História</a></li>
-                <li><a href="login.html" class="link-login">Login</a></li>
             </ul>
         </nav>
 
         <div class="icons">
             <img src="../imgs/img_pesquisa.svg" alt="pesquisa" id="icone-pesquisa">
+            <a href="perfil.html" class="icone-usuario" title="Minha conta" aria-label="Minha conta"><img src="../imgs/img_usuario.svg" alt=""></a>
             
             <div class="carrinho-botaozinho" style="position: relative;">
                 <a href="pagina-carrinho.html"> <img src="../imgs/img_carrinho.png"></a>
@@ -37,24 +37,72 @@
         </div>
 
      <div class="caixa-pesquisa" id="caixa-pesquisa">
-        <input type="text" id="input-pesquisa" placeholder="O que você está procurando?">
-        <button id="btn-fechar-pesquisa">X</button>
+        <input type="text" id="input-pesquisa" placeholder="O que você está procurando?" aria-label="Buscar produtos" enterkeyhint="search" autocomplete="off">
      </div>
         
     </header>
 
-    <section>
-        <h3>Lorem ipsum dolor sit amet consectetur adipisicing elit.</h3>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Itaque illum unde aperiam soluta, blanditiis tenetur magnam! Ex nulla blanditiis neque eos similique minus dolores ullam tempore aperiam? Ipsam, exercitationem cum.
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Itaque illum unde aperiam soluta, blanditiis tenetur magnam! Ex nulla blanditiis neque eos similique minus dolores ullam tempore aperiam? Ipsam, exercitationem cum
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Itaque illum unde aperiam soluta, blanditiis tenetur magnam! Ex nulla blanditiis neque eos similique minus dolores ullam tempore aperiam? Ipsam, exercitationem cum
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Itaque illum unde aperiam soluta, blanditiis tenetur magnam! Ex nulla blanditiis neque eos similique minus dolores ullam tempore aperiam? Ipsam, exercitationem cum
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Itaque illum unde aperiam soluta, blanditiis tenetur magnam! Ex nulla blanditiis neque eos similique minus dolores ullam tempore aperiam? Ipsam, exercitationem cum
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Itaque illum unde aperiam soluta, blanditiis tenetur magnam! Ex nulla blanditiis neque eos similique minus dolores ullam tempore aperiam? Ipsam, exercitationem cum
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Itaque illum unde aperiam soluta, blanditiis tenetur magnam! Ex nulla blanditiis neque eos similique minus dolores ullam tempore aperiam? Ipsam, exercitationem cum
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Itaque illum unde aperiam soluta, blanditiis tenetur magnam! Ex nulla blanditiis neque eos similique minus dolores ullam tempore aperiam? Ipsam, exercitationem cum
-        </p>
-    </section>
+    <main class="historia">
+
+        <section class="historia-capa">
+            <div class="historia-capa-texto">
+                <h1>Nossa História</h1>
+                <p>De uma cozinha em plena pandemia à loja que hoje recebe você.</p>
+            </div>
+        </section>
+
+        <section class="historia-numeros" aria-label="Nossa trajetória em números">
+            <div class="historia-numero">
+                <strong>2020</strong>
+                <span>o primeiro pão caseiro</span>
+            </div>
+            <div class="historia-numero">
+                <strong>+20 mil</strong>
+                <span>seguidores no Instagram</span>
+            </div>
+            <div class="historia-numero">
+                <strong>3 anos</strong>
+                <span>seguidos eleita a Melhor Loja de Produtos Coloniais do Ano</span>
+            </div>
+        </section>
+
+        <article class="historia-texto">
+
+            <section class="historia-capitulo">
+                <h2>Quando o chão desapareceu</h2>
+                <p>O mundo parou de repente em 2020, e para Abel e Simone, o baque foi duplo: na mesma semana em que a pandemia trancou todos em casa, os dois receberam a notícia de que haviam perdido seus empregos. O chão desapareceu. As contas não entrariam em quarentena, e o medo do amanhã dividia espaço com o silêncio angustiante da cidade vazia. Foi exatamente no fundo desse poço que eles encontraram o fermento para recomeçar.</p>
+            </section>
+
+            <section class="historia-capitulo">
+                <h2>Da cozinha para as calçadas</h2>
+                <p>Sem alternativas, a cozinha do casal virou o centro do mundo. Simone resgatou o calor das receitas de família, e o aroma do primeiro pão caseiro assando começou a espantar o desespero. Com máscaras no rosto, frascos de álcool na mão e o coração batendo na garganta, Abel e Simone foram bater de porta em porta. Vender pão não era apenas uma forma de colocar comida na mesa; cada fornada fresca entregue nas calçadas era um conforto, um abraço quente em forma de alimento para famílias que, assim como eles, estavam assustadas e isoladas.</p>
+            </section>
+
+            <section class="historia-capitulo">
+                <h2>Uma mercearia sobre rodas</h2>
+                <p>O pão conectou as pessoas, e a demanda explodiu. Com o dinheiro suado daquelas primeiras semanas, eles tomaram uma decisão corajosa: compraram uma van usada. Aquele veículo logo se transformou em uma mercearia sobre rodas recheada de <strong>produtos coloniais</strong>. Queijos curados, salames artesanais, geleias e doces passaram a acompanhar os pães. A van do Abel e da Simone virou o evento mais aguardado do dia nos bairros por onde passava, levando um pedacinho da roça para quem não podia sair de casa.</p>
+            </section>
+
+            <section class="historia-capitulo">
+                <h2>A loja própria</h2>
+                <p>O trabalho era exaustivo, de domingo a domingo, mas a aceitação foi tão avassaladora que, ainda naquele caótico 2020, a van ficou pequena. O medo do início do ano havia se transformado em uma força de trabalho inabalável. Eles deram o maior salto de fé de suas vidas, alugaram um ponto comercial e abriram a tão sonhada loja própria. A van foi estacionada para sempre, mas o respeito pelo cliente que construiu aquela jornada entrou pela porta da frente junto com eles.</p>
+            </section>
+
+            <section class="historia-capitulo">
+                <h2>Hoje</h2>
+                <p>Hoje, no ano de 2026, olhar para trás parece o roteiro de um filme de superação. A pequena iniciativa de sobrevivência floresceu e se tornou um negócio de sucesso com mais de <strong>20 mil seguidores</strong> apaixonados no Instagram. A parede da loja hoje conta a história do esforço do casal, ostentando com orgulho o prêmio de <strong>Melhor Loja de Produtos Coloniais do Ano</strong> por três anos consecutivos.</p>
+            </section>
+
+            <blockquote class="historia-fechamento">
+                <p>Abel e Simone provaram que, mesmo quando tudo parece desabar, a resiliência e o amor constroem novos caminhos. O compromisso de manter <strong>qualidade e excelência sempre</strong> não é apenas um lema de vendas para eles; é a gratidão eterna de quem sabe o valor inestimável de cada vizinho que, no momento mais escuro do mundo, abriu a porta para comprar um simples pão caseiro.</p>
+            </blockquote>
+
+            <div class="historia-acao">
+                <a href="loja.html" class="historia-botao">Conheça nossos produtos</a>
+            </div>
+
+        </article>
+    </main>
     
  <footer class="container_footer">
     <p><span class="container_span">A MELHOR </span>casa de produtos colôniais do Brasil!</p>

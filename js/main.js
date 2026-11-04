@@ -1,6 +1,4 @@
 // --- CARROSSEL DA HOME ---
-// O trilho rola de verdade (scroll-snap), então o arrastar com o dedo no celular
-// funciona nativamente. As setas, as bolinhas e o autoplay só mandam ele rolar.
 function iniciarCarrossel() {
     const carrossel = document.getElementById('carrossel');
     const trilho = document.getElementById('trilho');
@@ -14,7 +12,6 @@ function iniciarCarrossel() {
     let indiceAtual = 0;
     let autoplay = null;
 
-    // Quantas fotos cabem na tela (3 no PC, 2 no tablet, 1 no celular)
     function fotosPorTela() {
         const passo = fotos[1] ? fotos[1].offsetLeft - fotos[0].offsetLeft : trilho.clientWidth;
         return Math.max(1, Math.round(trilho.clientWidth / passo));
@@ -65,7 +62,6 @@ function iniciarCarrossel() {
     btnAnterior.addEventListener('click', () => { irPara(indiceAtual - 1); reiniciarAutoplay(); });
     btnProximo.addEventListener('click', () => { irPara(indiceAtual + 1); reiniciarAutoplay(); });
 
-    // Quando o usuário arrasta, descobre em qual foto o trilho parou
     let esperaScroll;
     trilho.addEventListener('scroll', () => {
         clearTimeout(esperaScroll);
@@ -76,13 +72,11 @@ function iniciarCarrossel() {
         }, 80);
     });
 
-    // Pausa enquanto o mouse está em cima ou o dedo está tocando
     carrossel.addEventListener('mouseenter', pararAutoplay);
     carrossel.addEventListener('mouseleave', iniciarAutoplay);
     trilho.addEventListener('touchstart', pararAutoplay, { passive: true });
     trilho.addEventListener('touchend', iniciarAutoplay);
 
-    // Ao girar o celular / redimensionar, recalcula as bolinhas
     let esperaResize;
     window.addEventListener('resize', () => {
         clearTimeout(esperaResize);
@@ -103,79 +97,113 @@ menuHamburguer.addEventListener('click', () => {
  menuHamburguer.classList.toggle('ativo');
 });
 
-document.addEventListener('DOMContentLoaded', () => {
-    const iconePesquisa = document.getElementById("icone-pesquisa");
-    const caixaPesquisa = document.getElementById("caixa-pesquisa");
-    const btnFecharPesquisa = document.getElementById("btn-fechar-pesquisa");
-    const inputPesquisa = document.getElementById("input-pesquisa");
+// ---------- BUSCA (lupa do topo) ----------
+// Na página Produtos: filtra a vitrine enquanto a pessoa digita.
+// Nas outras páginas: Enter leva para Produtos já com a busca (?busca=...).
+
+function normalizarBusca(texto) {
+    return texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+}
+
+// Esconde os cartões que não combinam. Lê os cartões NA HORA: eles chegam do servidor
+// depois que a página carrega, então não dá para guardar a lista antes.
+function filtrarVitrine(termo) {
+    const vitrine = document.querySelector('.container_loja');
+    if (!vitrine) return;
+
+    const busca = normalizarBusca(termo);
+    let encontrados = 0;
+
+    vitrine.querySelectorAll('.cartao-produto').forEach(cartao => {
+        const combina = normalizarBusca(cartao.querySelector('h3').textContent).includes(busca);
+        cartao.style.display = combina ? '' : 'none';
+        if (combina) encontrados++;
+    });
+
+    let aviso = document.getElementById('busca-sem-resultado');
+    if (!aviso) {
+        aviso = document.createElement('p');
+        aviso.id = 'busca-sem-resultado';
+        aviso.className = 'busca-sem-resultado';
+        vitrine.after(aviso);
+    }
     
+    aviso.textContent = busca && encontrados === 0 ? `Nenhum produto encontrado para "${termo.trim()}".` : '';
+    aviso.hidden = aviso.textContent === '';
+}
 
-    if (iconePesquisa && caixaPesquisa) {
+const iconePesquisa = document.getElementById('icone-pesquisa');
+const caixaPesquisa = document.getElementById('caixa-pesquisa');
+const inputPesquisa = document.getElementById('input-pesquisa');
 
-        iconePesquisa.addEventListener('click', () => {
-            caixaPesquisa.classList.add('ativa');
-            inputPesquisa.focus();
-        });
+function abrirBusca() {
+    caixaPesquisa.classList.add('ativa');
+    inputPesquisa.focus();
+}
 
-        if (btnFecharPesquisa) {
-            btnFecharPesquisa.addEventListener('click', () => {
-                caixaPesquisa.classList.remove('ativa');
-                inputPesquisa.value = '';
+function fecharBusca() {
+    caixaPesquisa.classList.remove('ativa');
+}
 
-                const todosProdutos = document.querySelectorAll('.cartao-produto');
-                todosProdutos.forEach(produto => {
-                    produto.style.display = '';
-                })
-            })
-        }
-    }
+// Chamada pelo carregarEstoque() depois que os produtos aparecem na tela
+function aplicarBuscaDoEndereco() {
+    const termo = new URLSearchParams(window.location.search).get('busca');
+    if (!termo || !inputPesquisa) return;
+    inputPesquisa.value = termo;
+    caixaPesquisa.classList.add('ativa');
+    filtrarVitrine(termo);
+}
 
-    const produtosNaTela = document.querySelectorAll('.cartao-produto');
-
-    if (produtosNaTela.length > 0) {
-        
-        inputPesquisa.addEventListener('input', () => {
-            const termoPesquisado = inputPesquisa.value.toLowerCase();
-
-            produtosNaTela.forEach((produto) => {
-                const nomeDoProduto = produto.querySelector('h3').textContent.toLowerCase();
-                if (nomeDoProduto.includes(termoPesquisado)) {
-                    produto.style.display = '';
-                } else {
-                    produto.style.display = 'none';
-                }
-            });
-        });
-
-        const parametrosUrl = new URLSearchParams(window.location.search);
-        const termoQueChegou = parametrosUrl.get('busca');
-
-        if (termoQueChegou) {
-            caixaPesquisa.classList.add('ativa');
-            inputPesquisa.value = termoQueChegou;
-            inputPesquisa.dispatchEvent(new Event('input'));
-        }
-    }
-    else {
-        inputPesquisa.addEventListener('keypress', (evento) => {
-            if (evento.key === 'Enter') {
-                const termo = inputPesquisa.value;
-
-                if (termo.trim() !== '') {
-                    window.location.href = `loja.html?busca=${termo}`;
-                }
-            }
-        });
-    }
-});
+if (iconePesquisa && caixaPesquisa && inputPesquisa) {
     
+    iconePesquisa.setAttribute('role', 'button');
+    iconePesquisa.setAttribute('tabindex', '0');
+    iconePesquisa.setAttribute('aria-label', 'Buscar produtos');
+
+    const alternarBusca = () => caixaPesquisa.classList.contains('ativa') ? fecharBusca() : abrirBusca();
+    iconePesquisa.addEventListener('click', alternarBusca);
+    iconePesquisa.addEventListener('keydown', (evento) => {
+        if (evento.key === 'Enter' || evento.key === ' ') {
+            evento.preventDefault();
+            alternarBusca();
+        }
+    });
+
+    inputPesquisa.addEventListener('input', () => filtrarVitrine(inputPesquisa.value));
+
+    inputPesquisa.addEventListener('keydown', (evento) => {
+        if (evento.key === 'Escape') {
+            // Esc limpa a busca e fecha
+            inputPesquisa.value = '';
+            filtrarVitrine('');
+            fecharBusca();
+            return;
+        }
+        if (evento.key !== 'Enter') return;
+
+        const termo = inputPesquisa.value.trim();
+        if (document.querySelector('.container_loja')) {
+            filtrarVitrine(termo); 
+        } else if (termo !== '') {
+            // caminhoRaiz() vem do auth.js; encodeURIComponent protege acentos, espaços e símbolos
+            window.location.href = `${caminhoRaiz()}pages/loja.html?busca=${encodeURIComponent(termo)}`;
+        }
+    });
+
+    // Clicar fora da caixa fecha (o filtro continua aplicado)
+    document.addEventListener('click', (evento) => {
+        if (!caixaPesquisa.contains(evento.target) && evento.target !== iconePesquisa) {
+            fecharBusca();
+        }
+    });
+}
+
 async function carregarEstoque() {
     // Só a página Produtos tem vitrine; nas outras não há o que desenhar nem por que chamar a API
     const vitrine = document.querySelector('.container_loja');
     if (!vitrine) return;
 
     // Rede e tela em blocos separados: um erro de desenho não pode
-    // aparecer como "não conseguiu falar com o Back-End" (Parte 29 do guia)
     let produtosDoBanco;
     try {
         const resposta = await fetch('http://localhost:8080/api/produtos', { credentials: 'include' });
@@ -187,10 +215,11 @@ async function carregarEstoque() {
     }
 
     vitrine.replaceChildren(...produtosDoBanco.map(criarCartaoProduto));
+    aplicarBuscaDoEndereco(); // veio de outra página com ?busca=...
 }
 
 // Monta o cartão com createElement + textContent: o nome do produto (digitado no
-// painel de admin) é sempre tratado como TEXTO, nunca como HTML. Nada de innerHTML.
+// painel de admin) é sempre tratado como TEXTO.
 function criarCartaoProduto(produto) {
     const precoFormatado = produto.preco.toFixed(2).replace('.', ',');
     const precoAntigo = (produto.preco * 1.30).toFixed(2).replace('.', ',');

@@ -2,7 +2,7 @@ const API_USUARIOS = 'http://localhost:8080/api/usuarios';
 
 // --- LÓGICA DE CADASTRO ---
 async function cadastrarUsuario(event) {
-    event.preventDefault(); // Impede a página de recarregar
+    event.preventDefault(); 
 
     const idsCamposCadastro = ['nome', 'email', 'data_nascimento', 'cpf', 'telefone', 'senha'];
     let formularioValido = true;
@@ -38,13 +38,13 @@ async function cadastrarUsuario(event) {
     try {
         const resposta = await fetch(`${API_USUARIOS}/registrar`, {
             method: 'POST',
-            credentials: 'include', // deixa o navegador guardar o cookie do token
+            credentials: 'include',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(novoUsuario)
         });
 
         if (resposta.ok) {
-            // Confere a sessão pelo MESMO caminho que o login usa
+            // Confere pelo MESMO caminho que o login usa
             if (!await confirmarSessao()) return;
 
             alert("✅ Cadastro realizado com sucesso!");
@@ -61,7 +61,7 @@ async function cadastrarUsuario(event) {
 
 // --- LÓGICA DE LOGIN ---
 async function fazerLogin(event) {
-    event.preventDefault(); // Impede a página de recarregar
+    event.preventDefault(); 
 
     const idsCamposLogin = ['email-login', 'senha-login'];
     let formularioValido = true;
@@ -117,10 +117,6 @@ async function fazerLogin(event) {
 // --- SESSÃO: O SERVIDOR É A ÚNICA FONTE DA VERDADE ---
 // O token vive num cookie HttpOnly: este JavaScript não consegue lê-lo, de propósito.
 
-/**
- * Única fonte da verdade sobre "estou logado?" em todo o site.
- * Devolve { id, nome, email, role } ou null (sem login, token vencido ou API fora do ar).
- */
 async function estaLogado() {
     try {
         const resposta = await fetch(`${API_USUARIOS}/me`, { credentials: 'include' });
@@ -132,11 +128,7 @@ async function estaLogado() {
     }
 }
 
-/**
- * Depois do login/cadastro, confirma que o navegador realmente guardou o cookie.
- * Sem isso, um cookie recusado pelo navegador pareceria "login aprovado" e
- * a pessoa cairia deslogada na página seguinte, sem explicação.
- */
+
 async function confirmarSessao() {
     const usuario = await estaLogado();
     if (!usuario) {
@@ -163,7 +155,7 @@ function caminhoRaiz() {
 }
 
 function irParaLogin() {
-    window.location.href = caminhoRaiz() + 'pages/login.html';
+    window.location.href = caminhoRaiz() + 'pages/perfil.html';
 }
 
 async function fazerLogout() {
@@ -177,31 +169,9 @@ async function fazerLogout() {
     window.location.href = caminhoRaiz() + 'index.html';
 }
 
-/**
- * Para onde ir depois de logar/cadastrar.
- * - Pelo carrinho (modal): segue para o checkout, como antes.
- * - Pela página de login (menu): a página define data-pos-login no <body>.
- */
 function destinoAposLogin() {
     return document.body.dataset.posLogin || 'checkout.html';
 }
-
-// Troca o "Login" do menu por "Sair" quando o usuário já está logado
-async function atualizarMenuLogin() {
-    const linksLogin = document.querySelectorAll('.link-login');
-    if (linksLogin.length === 0 || !await estaLogado()) return;
-
-    linksLogin.forEach(link => {
-        link.textContent = 'Sair';
-        link.href = '#';
-        link.addEventListener('click', (event) => {
-            event.preventDefault();
-            fazerLogout();
-        });
-    });
-}
-
-atualizarMenuLogin();
 
 // --- ALTERNAR ENTRE "ENTRAR" E "CRIAR CONTA" ---
 // Mostra só uma das caixas por vez. modo = 'login' ou 'cadastro'

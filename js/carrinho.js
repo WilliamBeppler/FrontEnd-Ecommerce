@@ -26,7 +26,7 @@ function adicionarAoCarrinho(id, nome, preco, imagem) {
 function atualizarContador() {
     const carrinho = JSON.parse(localStorage.getItem('meuCarrinho')) || [];
 
-    // Conta unidades, não linhas
+    // Conta unidades
     const numero = carrinho.reduce((soma, item) => soma + (item.quantidade || 1), 0);
 
     const elementoContador = document.getElementById('contagem-carrinho');
@@ -46,33 +46,71 @@ function carregarPaginaCarrinho() {
     if (!listaElemento || !totalElemento) return;
 
     const carrinho = JSON.parse(localStorage.getItem('meuCarrinho')) || [];
+    const resumo = document.getElementById('carrinho-resumo');
 
     let total = 0;
-
-    const btnContinuar = document.getElementById('btn-continuar');
+    let unidades = 0;
 
     if (carrinho.length === 0) {
         const vazio = document.createElement('p');
         vazio.className = 'carrinho-vazio';
         vazio.textContent = 'Seu carrinho está vazio.';
         listaElemento.replaceChildren(vazio);
-        totalElemento.innerText = '0,00';
-        if (btnContinuar) btnContinuar.style.display = 'none';
+        if (resumo) resumo.hidden = true; // sem itens, sem resumo e sem "Continuar"
         return;
     }
-
-    if (btnContinuar) btnContinuar.style.display = '';
 
     const itens = carrinho.map(produto => {
         const quantidade = produto.quantidade || 1;
         const precoUnitario = parseFloat(produto.preco);
         const subtotal = precoUnitario * quantidade;
         total += subtotal;
+        unidades += quantidade;
         return criarItemCarrinho(produto, quantidade, precoUnitario, subtotal);
     });
 
     listaElemento.replaceChildren(...itens);
-    totalElemento.innerText = total.toFixed(2).replace('.', ',');
+    atualizarResumo(unidades, total);
+    if (resumo) resumo.hidden = false;
+}
+
+// Só uma estimativa para o cliente ver: o total que vale é o que o servidor
+// calcula no checkout, com os preços do banco.
+function emReais(valor) {
+    return `R$ ${valor.toFixed(2).replace('.', ',')}`;
+}
+
+// "Pedido (1)" ou "Pedidos (3)": conta unidades, igual à bolinha do carrinho
+function atualizarResumo(unidades, total) {
+    const rotulo = unidades === 1 ? 'Pedido' : 'Pedidos';
+    document.getElementById('resumo-rotulo').textContent = `${rotulo} (${unidades})`;
+    document.getElementById('resumo-subtotal').textContent = emReais(total);
+    document.getElementById('preco-total').textContent = emReais(total);
+    document.getElementById('resumo-barra-total').textContent = emReais(total);
+    document.getElementById('btn-continuar').textContent = `Continuar (${unidades})`;
+}
+
+// Celular: a setinha abre e fecha o resumo (no computador ele fica sempre aberto)
+const setaResumo = document.getElementById('resumo-seta');
+if (setaResumo) {
+    setaResumo.addEventListener('click', () => {
+        const aberto = document.getElementById('carrinho-resumo').classList.toggle('aberto');
+        setaResumo.setAttribute('aria-expanded', String(aberto));
+    });
+}
+
+// Celular: a abinha "Mais informações" abre e fecha o rodapé do carrinho
+const alternarRodape = document.getElementById('rodape-alternar');
+if (alternarRodape) {
+    alternarRodape.addEventListener('click', () => {
+        const aberto = document.getElementById('rodape-carrinho').classList.toggle('aberto');
+        alternarRodape.setAttribute('aria-expanded', String(aberto));
+    });
+}
+
+const btnContinuarCarrinho = document.getElementById('btn-continuar');
+if (btnContinuarCarrinho) {
+    btnContinuarCarrinho.addEventListener('click', avancarParaCheckout);
 }
 
 // Ícone fixo da lixeira. É o ÚNICO HTML montado por string no carrinho,
@@ -186,18 +224,18 @@ const modalAuth = document.getElementById('modal-auth');
 const btnFecharModal = document.getElementById('btn-fechar-modal');
 
 async function avancarParaCheckout() {
-    // Pergunta ao servidor: a sessão vive num cookie que o JS não enxerga
+    // Pergunta ao servidor: a sessão vive num cookie
     if (await estaLogado()) {
         window.location.href = 'checkout.html';
     } else if (modalAuth) {
         mostrarAbaAuth('login'); // sempre abre na tela de "Entrar"
         modalAuth.style.display = 'flex';
     } else {
-        window.location.href = 'login.html';
+        window.location.href = 'perfil.html';
     }
 }
 
-// CORREÇÃO: sem o if, esta linha quebrava em qualquer página sem o modal
+// CORREÇÃO: sem o if, esta linha quebrava em qualquer página
 if (btnFecharModal) {
     btnFecharModal.addEventListener('click', () => {
         modalAuth.style.display = 'none';

@@ -51,40 +51,12 @@
 
                 <hr style="margin: 30px 0; border: 0; border-top: 1px solid #eee;">
 
-                <h2>Método de Pagamento</h2>
-                <div class="opcoes-pagamento">
-                    <label>
-                        <input type="radio" name="pagamento" value="PIX" checked>
-                        PIX
-                    </label>
-                    <label>
-                        <input type="radio" name="pagamento" value="CARTAO_CREDITO">
-                        Cartão de Crédito
-                    </label>
-                </div>
-
-                <!-- Div do Cartão de Crédito (Escondida por padrão) -->
-                <div id="dados-cartao" class="dados-cartao-container" style="display: none;">
-                    <div class="input-group">
-                        <label for="numero-cartao">Número do Cartão</label>
-                        <input type="text" id="numero-cartao" placeholder="0000 0000 0000 0000" maxlength="19">
-                    </div>
-                    
-                    <div class="input-group">
-                        <label for="nome-cartao">Nome Impresso no Cartão</label>
-                        <input type="text" id="nome-cartao" placeholder="Ex: João da Silva">
-                    </div>
-                    
-                    <div style="display: flex; gap: 15px;">
-                        <div class="input-group" style="flex: 1;">
-                            <label for="validade-cartao">Validade</label>
-                            <input type="text" id="validade-cartao" placeholder="MM/AA" maxlength="5">
-                        </div>
-                        <div class="input-group" style="flex: 1;">
-                            <label for="cvv-cartao">CVV</label>
-                            <input type="text" id="cvv-cartao" placeholder="123" maxlength="4">
-                        </div>
-                    </div>
+                <h2>Pagamento</h2>
+                <div class="dados-cartao-container">
+                    <p>Ao continuar, você será levado ao <strong>Mercado Pago</strong>, em ambiente seguro,
+                       para pagar com <strong>PIX, cartão ou boleto</strong>.</p>
+                    <p style="margin-top: 8px; color: #666; font-size: 0.9rem;">
+                       Depois do pagamento, você volta automaticamente para a loja.</p>
                 </div>
 
             </form>
@@ -107,12 +79,13 @@
             </div>
 
             <!-- Botão Gigante de Finalizar -->
-            <button id="btn-finalizar-compra" class="btn-principal">Confirmar e Pagar</button>
+            <button id="btn-finalizar-compra" class="btn-principal">Ir para o pagamento</button>
         </aside>
 
     </main>
 
  <script src="../js/auth.js"></script>
+ <script src="../js/pagamento.js"></script>
  <script src="../js/checkout.js"></script>
    
 </body>

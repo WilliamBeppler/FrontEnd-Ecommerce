@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Entrar - Pedacinho do Céu Produtos Coloniais</title>
+    <title>Minha conta - Pedacinho do Céu Produtos Coloniais</title>
     <link rel="stylesheet" href="../styles/style.css">
 </head>
-<body data-pos-login="../index.html">
+<body data-pos-login="perfil.html">
     <header class="container_header">
         <div class="container_logo">
-            <img src="../imgs/img_logo.png">
+            <a href="../index.html" class="logo-link" aria-label="Página inicial"><img src="../imgs/img_logo.png" alt="Pedacinho do Céu Produtos Coloniais"></a>
         </div>
 
         <div class="menu-hamburguer">
@@ -23,12 +23,12 @@
                 <li><a href="../index.html">Início</a></li>
                 <li><a href="loja.html">Produtos</a></li>
                 <li><a href="historia.html">Nossa História</a></li>
-                <li><a href="login.html" class="link-login">Login</a></li>
             </ul>
         </nav>
 
         <div class="icons">
             <img src="../imgs/img_pesquisa.svg" alt="pesquisa" id="icone-pesquisa">
+            <a href="perfil.html" class="icone-usuario" title="Minha conta" aria-label="Minha conta"><img src="../imgs/img_usuario.svg" alt=""></a>
 
             <div class="carrinho-botaozinho" style="position: relative;">
                 <a href="pagina-carrinho.html"> <img src="../imgs/img_carrinho.png"></a>
@@ -37,15 +37,19 @@
         </div>
 
      <div class="caixa-pesquisa" id="caixa-pesquisa">
-        <input type="text" id="input-pesquisa" placeholder="O que você está procurando?">
-        <button id="btn-fechar-pesquisa">X</button>
+        <input type="text" id="input-pesquisa" placeholder="O que você está procurando?" aria-label="Buscar produtos" enterkeyhint="search" autocomplete="off">
      </div>
 
     </header>
 
-    <main class="login-pagina">
+    <main class="login-pagina perfil-pagina">
         <div class="login-cartao">
-            <div class="auth-container">
+
+            <!-- Enquanto pergunta ao servidor quem está logado -->
+            <p class="perfil-carregando" id="perfil-carregando">Carregando...</p>
+
+            <!-- Visitante: entrar ou criar conta -->
+            <div class="auth-container" id="perfil-visitante" hidden>
                 <section class="auth-box auth-login">
                     <h2>Entrar</h2>
                     <form id="form-login">
@@ -102,7 +106,25 @@
                     <p class="auth-alternar">Já tem conta? <a href="#" data-auth-ir="login">Entrar</a></p>
                 </section>
             </div>
+
+            <!-- Logado: dados da conta (preenchidos com textContent pelo auth.js) -->
+            <section class="perfil-conta" id="perfil-logado" hidden>
+                <div class="perfil-conta-topo">
+                    <h2>Minha conta</h2>
+                    <button type="button" class="btn-sair" id="btn-sair">Sair</button>
+                </div>
+                <p class="perfil-saudacao">Olá, <span id="perfil-nome"></span>!</p>
+                <p class="perfil-email" id="perfil-email"></p>
+            </section>
+
         </div>
+
+        <!-- Só para quem está logado: os cartões são montados pelo perfil.js -->
+        <section class="meus-pedidos" id="meus-pedidos" hidden>
+            <h2>Meus pedidos</h2>
+            <p class="meus-pedidos-aviso" id="meus-pedidos-aviso">Carregando seus pedidos...</p>
+            <div class="lista-meus-pedidos" id="lista-meus-pedidos"></div>
+        </section>
     </main>
 
 <footer class="container_footer">
@@ -114,5 +136,7 @@
 <script src="../js/auth.js"></script>
 <script src="../js/main.js"></script>
 <script src="../js/carrinho.js"></script>
+<script src="../js/pagamento.js"></script>
+<script src="../js/perfil.js"></script>
 </body>
 </html>

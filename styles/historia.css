@@ -28,6 +28,15 @@ body {
     line-height: 1.6;
 }
 
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container_footer { margin-top: auto; }
+
 .container_header {
     display: flex;
     justify-content: space-between;
@@ -38,7 +47,7 @@ body {
 }
 
 .container_logo {
-    width: 150px; 
+    flex: 1; 
     display: flex;
     justify-content: flex-start;
 }
@@ -49,12 +58,14 @@ body {
     transition: all 0.3s ease-in-out;
 }
 
-.container_logo:hover {
+.logo-link { display: flex; }
+
+.logo-link:hover img {
     transform: scale(1.1);
 }
 
 .container_nav-bar {
-    flex: 1;
+    flex: 0 0 auto;
     display: flex;
     justify-content: center;
 }
@@ -96,15 +107,20 @@ body {
 }
 
 .icons{
-    width: 150px; 
+    flex: 1; 
     display: flex;
     justify-content: flex-end; 
     align-items: center;
-    gap: 3.5em;
+    gap: 2.5em;
+}
+
+.icone-usuario {
+    display: flex;
+    align-items: center;
 }
 
 .icons img {
-    width: 28px;
+    width: 24px;
     height: auto;
     cursor: pointer;
     transition: transform 0.3s ease;
@@ -226,7 +242,7 @@ body {
     }
 
     .container_nav-bar.ativo {
-        height: 250px;
+        height: 200px;
     }
 
     .container_nav-bar ul {
@@ -243,7 +259,11 @@ body {
     }
 
     .icons {
-        gap: 15px;
+        gap: 16px;
+    }
+
+    .icons img {
+        width: 22px;
     }
     
     .menu-hamburguer.ativo .linha:nth-child(1) {
@@ -323,17 +343,163 @@ body {
     outline: none;
 }
 
-#btn-fechar-pesquisa {
-    background: none;
-    border: none;
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: red;
-    cursor: pointer;
-}
 
 .caixa-pesquisa.ativa {
     transform: translateY(0) !important;
     opacity: 1 !important;
     pointer-events: auto !important;
+}
+/* ---------- PÁGINA NOSSA HISTÓRIA ---------- */
+.historia {
+    padding-bottom: 50px;
+}
+
+
+.historia-capa {
+    position: relative;
+    width: 98%;
+    min-height: 45vh;
+    margin: 20px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 20px;
+    overflow: hidden;
+    background: url("../imgs/espaco_loja1.jpeg") no-repeat center center / cover;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.historia-capa::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.historia-capa-texto {
+    position: relative; 
+    padding: 40px 20px;
+    color: var(--cor-fundo-cartao);
+}
+
+.historia-capa-texto h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    margin-bottom: 10px;
+}
+
+.historia-capa-texto p {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+}
+
+/* Três números em destaque */
+.historia-numeros {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 900px;
+    margin: -40px auto 0; 
+    padding: 0 16px;
+    position: relative;
+}
+
+.historia-numero {
+    background-color: var(--cor-fundo-cartao);
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    padding: 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.historia-numero strong {
+    color: var(--cor-destaque);
+    font-size: 1.8rem;
+    line-height: 1.1;
+}
+
+.historia-numero span {
+    color: var(--cor-texto-suave);
+    font-size: 0.95rem;
+}
+
+.historia-texto {
+    max-width: 760px;
+    margin: 40px auto 0;
+    padding: 0 16px;
+}
+
+.historia-capitulo {
+    margin-bottom: 32px;
+}
+
+.historia-capitulo h2 {
+    color: var(--cor-primaria);
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    padding-left: 12px;
+    border-left: 4px solid var(--cor-destaque);
+}
+
+.historia-capitulo p,
+.historia-fechamento p {
+    color: var(--cor-texto-principal);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    text-align: justify;
+    hyphens: auto;
+}
+
+.historia-texto strong {
+    color: var(--cor-primaria);
+}
+
+.historia-fechamento {
+    margin: 40px 0 0;
+    padding: 28px;
+    background-color: var(--cor-fundo-cartao);
+    border-radius: 12px;
+    border-left: 6px solid var(--cor-destaque);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.historia-fechamento p {
+    font-style: italic;
+}
+
+.historia-acao {
+    text-align: center;
+    margin-top: 36px;
+}
+
+.historia-botao {
+    display: inline-block;
+    background-color: var(--cor-destaque);
+    color: var(--cor-fundo-cartao);
+    font-weight: bold;
+    text-decoration: none;
+    padding: 14px 32px;
+    border-radius: 30px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.historia-botao:hover {
+    background-color: var(--cor-destaque-hover);
+    transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+    .historia-numeros {
+        grid-template-columns: 1fr;
+        margin-top: 20px;
+    }
+
+    .historia-capitulo p,
+    .historia-fechamento p {
+        text-align: left; 
+    }
+
+    .historia-fechamento { padding: 20px; }
 }

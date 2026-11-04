@@ -67,20 +67,10 @@ async function preencherDadosDoUsuario() {
     }
 }
 
-//EXIBIR/ESCONDER DADOS DO CARTÃO
-const radiosPagamento = document.querySelectorAll('input[name="pagamento"]');
-const divDadosCartao = document.getElementById('dados-cartao');
+// Pedido que já foi criado, mas cujo link de pagamento falhou. 
+let pedidoAguardandoPagamento = null;
 
-radiosPagamento.forEach(radio => {
-    radio.addEventListener('change', (event) => {
-        if (divDadosCartao) {
-            divDadosCartao.style.display =
-                event.target.value === 'CARTAO_CREDITO' ? 'block' : 'none';
-        }
-    });
-});
-
-// OUVINTE DO BOTÃO DE FINALIZAR COMPRA
+//BOTÃO DE FINALIZAR COMPRA
 const btnFinalizar = document.getElementById('btn-finalizar-compra');
 
 if (btnFinalizar) {
@@ -95,12 +85,6 @@ async function finalizarPedido() {
 
     if (carrinho.length === 0) {
         alert('Seu carrinho está vazio!');
-        return;
-    }
-
-    const radioPagamento = document.querySelector('input[name="pagamento"]:checked');
-    if (!radioPagamento) {
-        alert('Por favor, selecione uma forma de pagamento.');
         return;
     }
 
@@ -129,23 +113,42 @@ async function finalizarPedido() {
             estado: document.getElementById('estado')?.value || 'SC'
         },
 
-        metodoPagamento: radioPagamento.value,
-
+        //o cliente escolhe na página do Mercado Pago
         itens: carrinho.map(item => ({
             produtoId: item.id,
             quantidade: item.quantidade || 1
         }))
     };
 
-    console.log("PACOTE QUE ESTÁ INDO PARA O JAVA:", pedidoPayload);
+    // Já existe um pedido esperando pagamento (o link falhou antes)? Pede um link novo
+    // para ELE, em vez de criar outro pedido igual.
+    const requisicao = pedidoAguardandoPagamento
+        ? fetch(`http://localhost:8080/api/pedidos/${encodeURIComponent(pedidoAguardandoPagamento)}/pagamento`, {
+            method: 'POST',
+            credentials: 'include'
+        })
+        : fetch('http://localhost:8080/api/pedidos', {
+            method: 'POST',
+            credentials: 'include', // o navegador anexa o cookie HttpOnly com o token
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(pedidoPayload)
+        });
 
-    fetch('http://localhost:8080/api/pedidos', {
-        method: 'POST',
-        credentials: 'include', // o navegador anexa o cookie HttpOnly com o token
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(pedidoPayload)
-    })
+    const botao = document.getElementById('btn-finalizar-compra');
+    botao.disabled = true;
+    botao.textContent = 'Abrindo o pagamento...';
+
+    requisicao
         .then(response => {
+            // 502 = o pedido FOI criado, mas o Mercado Pago não deu o link agora
+            if (response.status === 502) {
+                return response.json().then(dados => {
+                    pedidoAguardandoPagamento = dados.pedidoId;
+                    const erro = new Error('PAGAMENTO_INDISPONIVEL');
+                    erro.mensagemServidor = dados.erro;
+                    throw erro;
+                });
+            }
             // 401 = sem sessão válida (cookie ausente, token vencido): volta para o login
             if (response.status === 401) {
                 throw new Error('SESSAO_EXPIRADA');
@@ -167,13 +170,26 @@ async function finalizarPedido() {
             }
             return response.json();
         })
-        .then(pedidoSalvo => {
-            alert(`Pedido #${pedidoSalvo.id || ''} realizado com sucesso! Obrigado pela compra.`);
+        .then(resposta => {
+            // Resposta: { pedidoId, linkPagamento }
+            if (!linkDoMercadoPago(resposta.linkPagamento)) {
+                throw new Error('Link de pagamento inválido recebido do servidor.');
+            }
+
+            // O pedido existe e o link está pronto: agora sim o carrinho pode ser esvaziado.
+
             localStorage.removeItem('meuCarrinho');
-            window.location.href = 'loja.html';
+            window.location.href = resposta.linkPagamento;
         })
         .catch(erro => {
             console.error('Erro na requisição:', erro);
+            botao.disabled = false;
+            botao.textContent = pedidoAguardandoPagamento ? 'Tentar pagamento novamente' : 'Ir para o pagamento';
+
+            if (erro.message === 'PAGAMENTO_INDISPONIVEL') {
+                alert(erro.mensagemServidor);
+                return;
+            }
 
             if (erro.message === 'SESSAO_EXPIRADA') {
                 alert('Sua sessão expirou. Faça login novamente.');
@@ -188,7 +204,7 @@ async function finalizarPedido() {
             }
 
             if (erro.message === 'PEDIDO_RECUSADO') {
-                alert(erro.mensagemServidor); // alert mostra texto puro; não interpreta HTML
+                alert(erro.mensagemServidor);
                 return;
             }
 

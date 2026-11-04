@@ -9,7 +9,7 @@
 <body>
  <header class="container_header">
         <div class="container_logo">
-            <img src="../imgs/img_logo.png">
+            <a href="../index.html" class="logo-link" aria-label="Página inicial"><img src="../imgs/img_logo.png" alt="Pedacinho do Céu Produtos Coloniais"></a>
         </div>
 
         <div class="menu-hamburguer">
@@ -23,12 +23,12 @@
                 <li><a href="../index.html">Início</a></li>
                 <li><a href="loja.html">Produtos</a></li>
                 <li><a href="historia.html">Nossa História</a></li>
-                <li><a href="login.html" class="link-login">Login</a></li>
             </ul>
         </nav>
 
         <div class="icons">
             <img src="../imgs/img_pesquisa.svg" alt="pesquisa" id="icone-pesquisa">
+            <a href="perfil.html" class="icone-usuario" title="Minha conta" aria-label="Minha conta"><img src="../imgs/img_usuario.svg" alt=""></a>
             
             <div class="carrinho-botaozinho" style="position: relative;">
                 <a href="pagina-carrinho.html"> <img src="../imgs/img_carrinho.png"></a>
@@ -37,8 +37,7 @@
         </div>
 
      <div class="caixa-pesquisa" id="caixa-pesquisa">
-        <input type="text" id="input-pesquisa" placeholder="O que você está procurando?">
-        <button id="btn-fechar-pesquisa">X</button>
+        <input type="text" id="input-pesquisa" placeholder="O que você está procurando?" aria-label="Buscar produtos" enterkeyhint="search" autocomplete="off">
      </div>
      
     </header>

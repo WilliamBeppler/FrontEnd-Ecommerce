@@ -30,6 +30,14 @@ body {
     line-height: 1.6;
 }
 
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container_footer { margin-top: auto; }
+
 .container_header {
     display: flex;
     justify-content: space-between;
@@ -40,7 +48,7 @@ body {
 }
 
 .container_logo {
-    width: 150px; 
+    flex: 1; 
     display: flex;
     justify-content: flex-start;
 }
@@ -51,12 +59,14 @@ body {
     transition: all 0.3s ease-in-out;
 }
 
-.container_logo:hover {
+.logo-link { display: flex; }
+
+.logo-link:hover img {
     transform: scale(1.1);
 }
 
 .container_nav-bar {
-    flex: 1;
+    flex: 0 0 auto;
     display: flex;
     justify-content: center;
 }
@@ -98,15 +108,20 @@ body {
 }
 
 .icons{
-    width: 150px; 
+    flex: 1; 
     display: flex;
     justify-content: flex-end; 
     align-items: center;
-    gap: 3.5em;
+    gap: 2.5em;
+}
+
+.icone-usuario {
+    display: flex;
+    align-items: center;
 }
 
 .icons img {
-    width: 28px;
+    width: 24px;
     height: auto;
     cursor: pointer;
     transition: transform 0.3s ease;
@@ -384,7 +399,7 @@ body {
     }
 
     .container_nav-bar.ativo {
-        height: 250px;
+        height: 200px;
     }
 
     .container_nav-bar ul {
@@ -401,7 +416,12 @@ body {
     }
 
     .icons {
-        gap: 15px;
+        gap: 16px;
+    }
+
+
+    .icons img {
+        width: 22px;
     }
     
     .menu-hamburguer.ativo .linha:nth-child(1) {
@@ -436,40 +456,40 @@ body {
 
 #contagem-carrinho {
     position: absolute;
-    top: -5px;          /* Sobe um pouco */
-    right: -5px;        /* Vai para a direita */
+    top: -5px;          
+    right: -5px;        
     background-color: red;
     color: white;
     font-size: 12px;
     font-weight: bold;
     width: 20px;
     height: 20px;
-    border-radius: 50%; /* Faz virar uma bola */
-    display: flex;      /* Para centralizar o número */
+    border-radius: 50%; 
+    display: flex;      
     justify-content: center;
     align-items: center;
-    border: 2px solid white; /* Borda para separar do ícone */
+    border: 2px solid white; 
 }
 
 .toast-escondido {
     position: fixed;
-    bottom: -100px; /* Começa escondido fora da tela, lá embaixo */
-    right: 20px;    /* Fica no canto direito */
-    background-color: #10b981; /* Cor de fundo verde */
+    bottom: -100px; 
+    right: 20px;    
+    background-color: #10b981; 
     color: white;
     padding: 15px 25px;
     border-radius: 8px;
     font-weight: bold;
     box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-    z-index: 9999; /* Garante que fique por cima de tudo no site */
+    z-index: 9999; 
     
-    /* Diz para o navegador que qualquer movimento deve durar 0.4 segundos */
+    
     transition: bottom 0.4s ease-in-out; 
 }
 
-/* 2. A classe ativadora (O JavaScript vai colocar e tirar isso) */
+
 .toast-escondido.mostrar {
-    bottom: 20px; /* Puxa o balão para dentro da tela */
+    bottom: 20px; 
 } 
 
 .caixa-pesquisa {
@@ -502,17 +522,18 @@ body {
     outline: none;
 }
 
-#btn-fechar-pesquisa {
-    background: none;
-    border: none;
-    font-size: 1.5rem;
-    font-weight: bold;
-    color: red;
-    cursor: pointer;
-}
 
 .caixa-pesquisa.ativa {
     transform: translateY(0) !important;
     opacity: 1 !important;
     pointer-events: auto !important;
 }
+
+.busca-sem-resultado {
+    text-align: center;
+    color: var(--cor-texto-suave);
+    font-size: 1.1rem;
+    padding: 30px 16px;
+}
+
+.busca-sem-resultado[hidden] { display: none; }
