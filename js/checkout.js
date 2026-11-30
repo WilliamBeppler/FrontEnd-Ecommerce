@@ -102,7 +102,6 @@ async function finalizarPedido() {
     }
 
     // Formato do PedidoRequest do Java: só o que o cliente pode escolher.
-    // Dono, preço, total e status NÃO vão no pacote: o servidor decide (dono vem do cookie).
     const pedidoPayload = {
         endereco: {
             cep: document.getElementById('cep')?.value || '',
@@ -123,11 +122,11 @@ async function finalizarPedido() {
     // Já existe um pedido esperando pagamento (o link falhou antes)? Pede um link novo
     // para ELE, em vez de criar outro pedido igual.
     const requisicao = pedidoAguardandoPagamento
-        ? fetch(`http://localhost:8080/api/pedidos/${encodeURIComponent(pedidoAguardandoPagamento)}/pagamento`, {
+        ? fetch(`${API_PEDIDOS}/${encodeURIComponent(pedidoAguardandoPagamento)}/pagamento`, {
             method: 'POST',
             credentials: 'include'
         })
-        : fetch('http://localhost:8080/api/pedidos', {
+        : fetch(API_PEDIDOS, {
             method: 'POST',
             credentials: 'include', // o navegador anexa o cookie HttpOnly com o token
             headers: { 'Content-Type': 'application/json' },

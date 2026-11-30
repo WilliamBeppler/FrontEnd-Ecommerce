@@ -98,15 +98,11 @@ menuHamburguer.addEventListener('click', () => {
 });
 
 // ---------- BUSCA (lupa do topo) ----------
-// Na página Produtos: filtra a vitrine enquanto a pessoa digita.
-// Nas outras páginas: Enter leva para Produtos já com a busca (?busca=...).
 
 function normalizarBusca(texto) {
     return texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 }
 
-// Esconde os cartões que não combinam. Lê os cartões NA HORA: eles chegam do servidor
-// depois que a página carrega, então não dá para guardar a lista antes.
 function filtrarVitrine(termo) {
     const vitrine = document.querySelector('.container_loja');
     if (!vitrine) return;
@@ -206,7 +202,7 @@ async function carregarEstoque() {
     // Rede e tela em blocos separados: um erro de desenho não pode
     let produtosDoBanco;
     try {
-        const resposta = await fetch('http://localhost:8080/api/produtos', { credentials: 'include' });
+        const resposta = await fetch(`${API_BASE}/produtos`, { credentials: 'include' });
         if (!resposta.ok) throw new Error(`a API respondeu ${resposta.status}`);
         produtosDoBanco = await resposta.json();
     } catch (erro) {

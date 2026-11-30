@@ -1,13 +1,10 @@
 // Funções de pagamento usadas pelo checkout e pela página de volta do Mercado Pago.
 // Ficam num arquivo só para a regra do "link confiável" não existir em duas cópias.
 
-const API_PEDIDOS = 'http://localhost:8080/api/pedidos';
+const API_PEDIDOS = `${API_BASE}/pedidos`; // API_BASE vem do auth.js
 
-/**
- * Só aceita endereços HTTPS do próprio Mercado Pago.
- * Se a resposta da API viesse adulterada com outro endereço, o cliente
- * não seria mandado para um site falso de pagamento.
- */
+/*** Só aceita endereços HTTPS do próprio Mercado Pago.*/
+
 function linkDoMercadoPago(link) {
     try {
         const url = new URL(link);
@@ -24,11 +21,9 @@ function numeroDePedidoValido(texto) {
     return /^\d{1,9}$/.test(texto || '');
 }
 
-/**
- * Pede ao servidor um NOVO link de pagamento para um pedido que ainda aguarda pagamento
- * e manda o cliente para lá. O servidor confere que o pedido é deste cliente.
- * Devolve uma mensagem de erro (texto) se não der certo.
- */
+/*** Pede ao servidor um NOVO link de pagamento para um pedido que ainda aguarda pagamento
+ * e manda o cliente para lá. O servidor confere que o pedido é deste cliente.*/
+
 async function pagarPedidoNovamente(pedidoId) {
     try {
         const resposta = await fetch(`${API_PEDIDOS}/${encodeURIComponent(pedidoId)}/pagamento`, {

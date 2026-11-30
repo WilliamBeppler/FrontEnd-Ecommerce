@@ -1,4 +1,9 @@
-const API_USUARIOS = 'http://localhost:8080/api/usuarios';
+// --- ENDEREÇO DA API: o único lugar da loja onde ele está escrito ---
+
+const EM_DESENVOLVIMENTO = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+const API_BASE = EM_DESENVOLVIMENTO ? 'http://localhost:8080/api' : '/api';
+
+const API_USUARIOS = `${API_BASE}/usuarios`;
 
 // --- LÓGICA DE CADASTRO ---
 async function cadastrarUsuario(event) {
@@ -174,7 +179,7 @@ function destinoAposLogin() {
 }
 
 // --- ALTERNAR ENTRE "ENTRAR" E "CRIAR CONTA" ---
-// Mostra só uma das caixas por vez. modo = 'login' ou 'cadastro'
+
 function mostrarAbaAuth(modo) {
     document.querySelectorAll('.auth-container').forEach(container => {
         container.classList.toggle('modo-cadastro', modo === 'cadastro');
